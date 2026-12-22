@@ -41,10 +41,7 @@ export function RootToggle({
   const item = selected ? (
     <>
       <div className={rootToggleIconClassName} suppressHydrationWarning>
-        {(() => {
-          const resolved = resolveIcon(selected.icon);
-          return resolved || (typeof selected.icon === 'object' ? selected.icon : null);
-        })()}
+        {resolveIcon(selected.icon)}
       </div>
       <span className="text-sm font-medium">{selected.title}</span>
     </>
@@ -84,10 +81,7 @@ export function RootToggle({
               )}
             >
               <div className={rootToggleIconClassName} suppressHydrationWarning>
-                {(() => {
-                  const resolved = resolveIcon(item.icon);
-                  return resolved || (typeof item.icon === 'object' ? item.icon : null);
-                })()}
+                {resolveIcon(item.icon)}
               </div>
               <div className="flex-1">
                 <p className="text-sm font-medium">{item.title}</p>

@@ -6,7 +6,7 @@ import {
   loader,
   multiple,
 } from 'fumadocs-core/source';
-import { customIconsPlugin } from './icons-plugin';
+import { iconsPlugin } from './icons';
 import {
   generateApiEndpointLLMMarkdown,
   isApiEndpointPage,
@@ -29,26 +29,26 @@ export const source = loader({
       })),
     ],
   },
-  plugins: [customIconsPlugin()],
+  plugins: [iconsPlugin()],
 });
 
 // Individual sources for page routes
 export const guideDocs = loader({
   baseUrl: '/',
   source: guide.toFumadocsSource(),
-  plugins: [pageTreeCodeTitles(), customIconsPlugin()],
+  plugins: [pageTreeCodeTitles(), iconsPlugin()],
 });
 
 export const apiDocs = loader({
   baseUrl: '/api',
   source: api.toFumadocsSource(),
-  plugins: [pageTreeCodeTitles(), customIconsPlugin(), openapiPlugin()],
+  plugins: [pageTreeCodeTitles(), iconsPlugin(), openapiPlugin()],
 });
 
 export const integrationsDocs = loader({
   baseUrl: '/integrations',
   source: integrations.toFumadocsSource(),
-  plugins: [pageTreeCodeTitles(), customIconsPlugin()],
+  plugins: [pageTreeCodeTitles(), iconsPlugin()],
 });
 
 // Generic function to get OG image URL for any page type

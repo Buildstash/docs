@@ -1,4 +1,5 @@
 import type { DocsLayoutProps } from 'fumadocs-ui/layouts/docs';
+import { iconFromName } from './icons';
 
 export const sidebarTabs: DocsLayoutProps['sidebar'] = {
   tabs: [
@@ -6,19 +7,19 @@ export const sidebarTabs: DocsLayoutProps['sidebar'] = {
       title: 'Platform', 
       url: '/', 
       description: 'Buildstash platform',
-      icon: 'BookOpen',
+      icon: iconFromName('BookOpen'),
     },
     { 
       title: 'Integrations',
       url: '/integrations', 
       description: 'Connect external tools',
-      icon: 'Plug',
+      icon: iconFromName('Plug'),
     },
     { 
       title: 'API', 
       url: '/api', 
       description: 'API reference',
-      icon: 'Code',
+      icon: iconFromName('Code'),
     },
   ],
 };
