@@ -1,6 +1,8 @@
 import { getPageLLMText } from '@/lib/source';
 import { guideDocs, apiDocs, integrationsDocs } from '@/lib/source';
 
+export const dynamic = 'force-static';
+
 export async function GET() {
   // Combine pages from all three sources
   const allPages = [
