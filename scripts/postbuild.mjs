@@ -3,8 +3,12 @@
 // 1. Moves the per-page markdown exported at out/llms.mdx/<page>.mdx to
 //    out/<page>.mdx, so /guide/foo.mdx is a plain static file (replaces the old
 //    Next rewrite `/:path*.mdx -> /llms.mdx/:path*`).
-// 2. Checks the output fits Cloudflare's static asset limits.
-import { mkdir, readdir, rename, rm, stat } from 'node:fs/promises';
+// 2. Writes out/build-info.json with the commit being deployed, so the
+//    IndexNow workflow (.github/workflows/indexnow.yml) can tell when a deploy
+//    is live and which commit was live before it.
+// 3. Checks the output fits Cloudflare's static asset limits.
+import { execFileSync } from 'node:child_process';
+import { mkdir, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 
 const OUT = 'out';
@@ -31,7 +35,19 @@ for await (const file of walk(mdxDir)) {
 await rm(mdxDir, { recursive: true });
 console.log(`postbuild: moved ${moved} markdown files from out/llms.mdx/`);
 
-// 2. Check Cloudflare limits
+// 2. Record the deployed commit (Cloudflare Pages sets CF_PAGES_COMMIT_SHA)
+let commit = process.env.CF_PAGES_COMMIT_SHA;
+if (!commit) {
+  try {
+    commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+  } catch {
+    commit = null;
+  }
+}
+await writeFile(join(OUT, 'build-info.json'), `${JSON.stringify({ commit })}\n`);
+console.log(`postbuild: wrote build-info.json (commit ${commit ?? 'unknown'})`);
+
+// 3. Check Cloudflare limits
 const ignored = new Set(['_headers', '_redirects', '.assetsignore']);
 let count = 0;
 let largest = { path: '', size: 0 };

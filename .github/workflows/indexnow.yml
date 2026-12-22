@@ -1,0 +1,37 @@
+# After a push changes docs content, waits for Cloudflare Pages to put that
+# commit live on docs.buildstash.com, then tells IndexNow (Bing, Yandex and
+# others; not Google) which pages changed. See scripts/indexnow.mjs.
+#
+# Pushes to a branch that Pages doesn't deploy to production never go live, so
+# those runs wait 20 minutes and finish without submitting anything.
+name: IndexNow
+
+on:
+  push:
+    branches: [main, cloudflare]
+    paths:
+      - 'content/**'
+      - 'openapi.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the whole history, to compare with the commit that was live before
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Wait for the deploy and submit changed pages
+        run: node scripts/indexnow.mjs --wait-for "$GITHUB_SHA" --fallback-from "${{ github.event.before }}"
