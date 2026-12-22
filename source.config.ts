@@ -5,6 +5,7 @@ import {
   metaSchema,
 } from 'fumadocs-mdx/config';
 
+import lastModified from 'fumadocs-mdx/plugins/last-modified';
 import { remarkNpm } from 'fumadocs-core/mdx-plugins';
 import { visit } from 'unist-util-visit';
 import type { Root } from 'mdast';
@@ -97,6 +98,9 @@ export const integrations = defineDocs({
 });
 
 export default defineConfig({
+  // Adds each page's last git commit date as page.data.lastModified (used by
+  // the RSS feed). Needs full git history: see scripts/ensure-git-history.mjs.
+  plugins: [lastModified()],
   mdxOptions: {
     remarkPlugins: [remarkNpm, remarkNoAutoLinks],
     remarkCodeTabOptions: {

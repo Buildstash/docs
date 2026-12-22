@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "next build && node scripts/postbuild.mjs",
+    "build": "node scripts/ensure-git-history.mjs && next build && node scripts/postbuild.mjs",
     "preview": "wrangler pages dev",
     "deploy": "wrangler pages deploy",
     "dev": "next dev --turbo",
