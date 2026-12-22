@@ -1,0 +1,25 @@
+diff --git a/dist/index.js b/dist/index.js
+index 22db0433303023bc8075ecf57ce87b6547911abb..bb1ffa28c2fc05c0f64f9167fdc9c35a32d22d2d 100644
+--- a/dist/index.js
++++ b/dist/index.js
+@@ -516,8 +516,9 @@ function parseVP8X(data, offset) {
+ const webp = (data) => {
+ 	if (data.length < 16) return;
+ 	if (!sliceEq(data, 0, SIG_RIFF) || !sliceEq(data, 8, SIG_WEBP)) return;
+-	const fileLength = readUInt32LE(data, 4) + 8;
+-	if (fileLength > data.length) return;
++	// Patched: probe() reads at most 512 KiB, so large WebPs never arrive whole.
++	// The size is in the first chunk header, so parse what has been read.
++	const fileLength = Math.min(readUInt32LE(data, 4) + 8, data.length);
+ 	let offset = 12;
+ 	let result;
+ 	while (offset + 8 < fileLength) {
+@@ -527,6 +528,8 @@ const webp = (data) => {
+ 		}
+ 		const header = ascii(data, offset, offset + 4);
+ 		const length = readUInt32LE(data, offset + 4);
++		// Patched: wait for more data rather than parse a truncated chunk header
++		if (offset + 8 + Math.min(length, 10) > data.length) return result;
+ 		if (header === "VP8 " && length >= 10) result ??= parseVP8(data, offset + 8);
+ 		else if (header === "VP8L" && length >= 5) result ??= parseVP8L(data, offset + 8);
+ 		else if (header === "VP8X" && length >= 10) result ??= parseVP8X(data, offset + 8);
