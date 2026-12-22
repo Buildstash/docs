@@ -10,3 +10,13 @@
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
 
+
+
+# Keep the pages.dev copies of the site (production and preview deployments)
+# out of search results, so they don't compete with docs.buildstash.com.
+# Rules for a host only match requests to that host.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
