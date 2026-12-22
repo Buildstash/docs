@@ -26,6 +26,7 @@ yarn-debug.log*
 yarn-error.log*
 
 # Cloudflare
+/image-export/
 .open-next
 .env
 .dev.vars

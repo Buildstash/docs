@@ -25,7 +25,7 @@ Follow the steps below to setup a custom storage bucket on an application.
 
     If you haven't already created an R2 bucket to use with Buildstash, it is strongly advised to start with a new or empty bucket. Our application expects a certain directory structure and won't be able to work with existing files.
 
-    ![Create bucket](https://media.buildstash.com/docs/integrations/cloudflare-r2/01_setup_bucket.png)
+    ![Create bucket](https://media.buildstash.com/docs/integrations/cloudflare-r2/01_setup_bucket.webp)
 
     Once you've connected a bucket to Buildstash, you can feel free to re-use across applications (or even workspaces) as you prefer.
 
@@ -40,7 +40,7 @@ Follow the steps below to setup a custom storage bucket on an application.
     To edit the bucket's CORS policy, select your bucket under _"R2 Object Storage"), and select _"Settings"_ tab.
     Scroll down to _"CORS Policy"_, and edit.
 
-    ![Enter CORS](https://media.buildstash.com/docs/integrations/cloudflare-r2/02_cors.png)
+    ![Enter CORS](https://media.buildstash.com/docs/integrations/cloudflare-r2/02_cors.webp)
 
     ```json
     [
@@ -82,11 +82,11 @@ Follow the steps below to setup a custom storage bucket on an application.
 
     At least "Object Read & Write" permission is required for this token, to allow builds to be both uploaded and downloaded. Set TTL to forever, and leave "Client IP Address Filtering" empty.
 
-    ![Create token](https://media.buildstash.com/docs/integrations/cloudflare-r2/03_create_token.png)
+    ![Create token](https://media.buildstash.com/docs/integrations/cloudflare-r2/03_create_token.webp)
 
     Once the API token is created, you'll need to copy the "Access Key ID" and "Secret Access Key" provided specifically for S3 clients.
 
-    ![S3 access and secret](https://media.buildstash.com/docs/integrations/cloudflare-r2/04_s3.png)
+    ![S3 access and secret](https://media.buildstash.com/docs/integrations/cloudflare-r2/04_s3.webp)
   </Step>
 </Steps>
 
@@ -99,7 +99,7 @@ Follow the steps below to setup a custom storage bucket on an application.
     In a fresh Buildstash application, go into your app's Settings > Storage > Configure storage.
 
     <ImageZoom
-      src="https://media.buildstash.com/docs/integrations/s3/03_settings.png"
+      src="https://media.buildstash.com/docs/integrations/s3/03_settings.webp"
       alt="Navigate to storage settings"
       width={550}
       height={800}
@@ -115,7 +115,7 @@ Follow the steps below to setup a custom storage bucket on an application.
     Enter the details for your R2 bucket, with the exact name of the bucket you created, as well as the configured Access Key and Secret Access Key we configured above.
 
     <ImageZoom
-      src="https://media.buildstash.com/docs/integrations/cloudflare-r2/05_configure.png"
+      src="https://media.buildstash.com/docs/integrations/cloudflare-r2/05_configure.webp"
       alt="Configure in Buildstash"
       width={550}
       height={800}
