@@ -6,6 +6,7 @@ import {
 } from 'fumadocs-mdx/config';
 
 import lastModified from 'fumadocs-mdx/plugins/last-modified';
+import { z } from 'zod';
 import { remarkNpm } from 'fumadocs-core/mdx-plugins';
 import { visit } from 'unist-util-visit';
 import type { Root } from 'mdast';
@@ -58,10 +59,17 @@ function remarkNoAutoLinks() {
 
 // You can customise Zod schemas for frontmatter and `meta.json` here
 // see https://fumadocs.dev/docs/mdx/collections
+
+// metaTitle: optional title for the browser tab and search results, for when
+// the page heading alone is ambiguous (two pages are both called "Webhooks").
+const docsSchema = frontmatterSchema.extend({
+  metaTitle: z.string().optional(),
+});
+
 export const guide = defineDocs({
   dir: "content/guide",
   docs: {
-    schema: frontmatterSchema,
+    schema: docsSchema,
     postprocess: {
       includeProcessedMarkdown: true
     }
@@ -74,7 +82,7 @@ export const guide = defineDocs({
 export const api = defineDocs({
   dir: "content/api",
   docs: {
-    schema: frontmatterSchema,
+    schema: docsSchema,
     postprocess: {
       includeProcessedMarkdown: true
     }
@@ -87,7 +95,7 @@ export const api = defineDocs({
 export const integrations = defineDocs({
   dir: "content/integrations",
   docs: {
-    schema: frontmatterSchema,
+    schema: docsSchema,
     postprocess: {
       includeProcessedMarkdown: true
     }
