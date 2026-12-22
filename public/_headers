@@ -1,5 +1,5 @@
 # Cloudflare static asset headers (copied to out/ by next build).
-# See https://developers.cloudflare.com/workers/static-assets/headers/
+# See https://developers.cloudflare.com/pages/configuration/headers/
 
 # Next's hashed build assets never change
 /_next/static/*

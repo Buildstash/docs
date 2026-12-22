@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "build": "next build && node scripts/postbuild.mjs",
-    "preview": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "preview": "wrangler pages dev",
+    "deploy": "wrangler pages deploy",
     "dev": "next dev --turbo",
     "start": "next start",
     "postinstall": "fumadocs-mdx",

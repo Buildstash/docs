@@ -4,8 +4,8 @@ const withMDX = createMDX();
 
 /** @type {import('next').NextConfig} */
 const config = {
-  // Fully static build (written to out/) and served by Cloudflare as static
-  // assets: no server code at runtime. See wrangler.jsonc.
+  // Fully static build (written to out/) and served by Cloudflare Pages: no
+  // server code at runtime. See wrangler.jsonc.
   output: 'export',
   reactStrictMode: true,
   allowedDevOrigins: ['127.0.0.1'],

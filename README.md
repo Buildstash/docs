@@ -33,11 +33,11 @@ Open http://localhost:3000 with your browser to test.
 
 ## Building and deploying
 
-The site is a fully static export, hosted on Cloudflare (Workers static assets, see `wrangler.jsonc`). Pushes to `main` are built and deployed by Cloudflare Workers Builds.
+The site is a fully static export, hosted on Cloudflare Pages (see `wrangler.jsonc`). Pushes to `main` are built and deployed by Cloudflare Pages; other branches get preview deployments.
 
 ```bash
 bun run build     # static export to out/
-bun run preview   # serve out/ locally with wrangler (needs Node >= 22.19)
+bun run preview   # serve out/ locally with wrangler pages dev (needs Node >= 22.19)
 ```
 
 ## License

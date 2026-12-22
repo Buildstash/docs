@@ -1,5 +1,5 @@
 # Cloudflare static asset redirects (copied to out/ by next build).
-# See https://developers.cloudflare.com/workers/static-assets/redirects/
+# See https://developers.cloudflare.com/pages/configuration/redirects/
 
 # Old internal route for page markdown, now served at /<page>.mdx
 /llms.mdx/* /:splat.mdx 301

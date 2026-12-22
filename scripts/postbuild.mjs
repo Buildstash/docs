@@ -8,7 +8,7 @@ import { mkdir, readdir, rename, rm, stat } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 
 const OUT = 'out';
-const MAX_FILES = 20_000; // Workers Free plan: files per version
+const MAX_FILES = 20_000; // Cloudflare Pages Free plan: files per site
 const MAX_FILE_BYTES = 25 * 1024 * 1024; // 25 MiB per file
 
 async function* walk(dir) {
