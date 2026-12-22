@@ -51,7 +51,7 @@ export default async function Page(props: PageProps<'/api/[[...slug]]'>) {
           <LLMCopyButton markdownUrl={`${page.url}.mdx`} />
           <ViewOptions
             markdownUrl={`${page.url}.mdx`}
-            githubUrl={`https://github.com/buildstash/docs/blob/main/content/api/${page.path}`}
+            githubUrl={`https://github.com/buildstash/docs/blob/live/content/api/${page.path}`}
           />
         </div>
       </div>

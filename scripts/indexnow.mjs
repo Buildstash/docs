@@ -39,8 +39,10 @@ function git(...args) {
 }
 
 function isCommit(ref) {
+  // GitHub gives an all-zeros "before" commit when a push creates the branch.
+  if (!ref || /^0+$/.test(ref)) return false;
   try {
-    git('cat-file', '-e', `${ref}^{commit}`);
+    execFileSync('git', ['cat-file', '-e', `${ref}^{commit}`], { stdio: 'ignore' });
     return true;
   } catch {
     return false;
@@ -132,7 +134,8 @@ if (waitFor) {
   to = waitFor;
   from = before && before !== waitFor && isCommit(before) ? before : arg('--fallback-from');
   if (!from || !isCommit(from)) {
-    // e.g. the first deploy with build-info.json, pushed as a new branch.
+    // The commit was already live when this run started, and the push created
+    // the branch, so there's nothing to compare it with.
     console.log('indexnow: no earlier commit to compare with, so nothing was submitted');
     process.exit(0);
   }

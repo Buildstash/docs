@@ -2,13 +2,13 @@
 # commit live on docs.buildstash.com, then tells IndexNow (Bing, Yandex and
 # others; not Google) which pages changed. See scripts/indexnow.mjs.
 #
-# Pushes to a branch that Pages doesn't deploy to production never go live, so
-# those runs wait 20 minutes and finish without submitting anything.
+# `live` is the branch Pages deploys to production. A push to any other branch
+# never goes live, so it would only wait 20 minutes and submit nothing.
 name: IndexNow
 
 on:
   push:
-    branches: [main, cloudflare]
+    branches: [live]
     paths:
       - 'content/**'
       - 'openapi.json'

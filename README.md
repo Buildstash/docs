@@ -44,7 +44,7 @@ bun run preview   # serve out/ locally with wrangler pages dev (needs Node >= 22
 
 Code samples are MIT licensed. All other text and image content is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-See [full license details](https://github.com/Buildstash/docs/blob/main/LICENSE).
+See [full license details](https://github.com/Buildstash/docs/blob/live/LICENSE).
 
 ## More about Buildstash
 
