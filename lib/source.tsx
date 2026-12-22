@@ -60,9 +60,10 @@ export function getPageImage(
 ) {
   // Determine the base path based on the page URL
   let basePath = 'root';
-  if (page.url.startsWith('/api/')) {
+  // Section landing pages (/api, /integrations) belong to their section too
+  if (page.url === '/api' || page.url.startsWith('/api/')) {
     basePath = 'api';
-  } else if (page.url.startsWith('/integrations/')) {
+  } else if (page.url === '/integrations' || page.url.startsWith('/integrations/')) {
     basePath = 'integrations';
   }
 

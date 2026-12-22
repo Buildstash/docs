@@ -83,6 +83,14 @@ export function pageDescription(page: SeoPage): string | undefined {
     .trim();
 }
 
+/** The description cut to fit a social card image, at a word boundary. */
+export function cardDescription(page: SeoPage, max = 150): string | undefined {
+  const text = pageDescription(page);
+  if (!text || text.length <= max) return text;
+  const cut = text.slice(0, max);
+  return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:.]+$/, '')}…`;
+}
+
 /** Metadata for a docs page: titles, description, canonical URL, social cards and alternate formats. */
 export function pageMetadata(page: SeoPage, image: string): Metadata {
   const title = pageData(page).metaTitle ?? pageTitle(page);

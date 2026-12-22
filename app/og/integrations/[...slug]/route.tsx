@@ -4,6 +4,7 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'fs/promises';
 import { join } from 'path';
 import { OGImage } from '@/components/og-image';
+import { cardDescription } from '@/lib/seo';
 
 export const revalidate = false;
 
@@ -25,7 +26,7 @@ export async function GET(
     (
       <OGImage
         title={page.data.title}
-        description={page.data.description}
+        description={cardDescription(page)}
         logoSvg={logoSvg}
       />
     ),
