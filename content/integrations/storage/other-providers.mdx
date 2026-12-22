@@ -37,7 +37,7 @@ Most importantly, you will have to enter the custom endpoint for the bucket - ex
 
 ## CORS policy
 
-Your browser uploads builds directly to your bucket, and fetches files from it directly when you download a build together with its [metadata files](/guide/builds-and-releases/metadata-artifacts) as one zip ("Download all" in the build view). For this to work, the bucket's CORS policy must allow Buildstash domains.
+Your browser uploads builds directly to your bucket, and fetches files from it directly when you download a build together with its [metadata files](/builds-and-releases/metadata-artifacts) as one zip ("Download all" in the build view). For this to work, the bucket's CORS policy must allow Buildstash domains.
 
 How you set a CORS policy depends on your provider, but most S3-compatible providers accept the same JSON format as AWS:
 

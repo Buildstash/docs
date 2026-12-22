@@ -45,9 +45,9 @@ export interface SidebarProps {
   defaultOpenLevel?: number;
 
   /**
-   * Prefetch links
-   *
-   * @defaultValue true
+   * Prefetch links. Leave unset for Next's default prefetching: `true` makes
+   * Next 16 do a full prefetch, which in a static export requests the page's
+   * HTML instead of its .txt data and renders a blank page on navigation.
    */
   prefetch?: boolean;
 
@@ -64,7 +64,7 @@ export interface SidebarProps {
 
 interface InternalContext {
   defaultOpenLevel: number;
-  prefetch: boolean;
+  prefetch?: boolean;
   level: number;
 }
 
@@ -89,7 +89,7 @@ const FolderContext = createContext<{
 
 export function Sidebar({
   defaultOpenLevel = 0,
-  prefetch = true,
+  prefetch,
   Mobile,
   Content,
 }: SidebarProps) {
