@@ -1,0 +1,12 @@
+# Cloudflare static asset headers (copied to out/ by next build).
+# See https://developers.cloudflare.com/workers/static-assets/headers/
+
+# Next's hashed build assets never change
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Per-page markdown for LLMs (e.g. /guide/get-setup.mdx)
+/*.mdx
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+

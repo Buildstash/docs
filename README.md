@@ -31,6 +31,15 @@ yarn dev
 
 Open http://localhost:3000 with your browser to test.
 
+## Building and deploying
+
+The site is a fully static export, hosted on Cloudflare (Workers static assets, see `wrangler.jsonc`). Pushes to `main` are built and deployed by Cloudflare Workers Builds.
+
+```bash
+bun run build     # static export to out/
+bun run preview   # serve out/ locally with wrangler (needs Node >= 22.19)
+```
+
 ## License
 
 Code samples are MIT licensed. All other text and image content is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).

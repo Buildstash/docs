@@ -1,0 +1,16 @@
+// Cloudflare Workers with static assets only: there is no `main` script, so
+// every request is served straight from out/ and no Worker code ever runs
+// (static asset requests are free and unlimited, and don't use the Workers
+// request quota). Build with `bun run build`, preview with `bun run preview`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "buildstash-docs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    // /guide/foo serves out/guide/foo.html; /guide/foo.html and /guide/foo/ redirect to /guide/foo
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get out/404.html with a 404 status
+    "not_found_handling": "404-page"
+  }
+}
