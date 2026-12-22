@@ -3,6 +3,7 @@ import './global.css';
 import { Inter } from 'next/font/google';
 import type { Metadata } from 'next';
 import StaticSearchDialog from '@/components/static-search-dialog';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/seo';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -10,13 +11,21 @@ const inter = Inter({
 
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://docs.buildstash.com'),
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_NAME,
+    template: `%s | ${SITE_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    siteName: SITE_NAME,
+  },
   alternates: {
     types: {
       'application/rss+xml': [
         {
-          title: 'Buildstash Docs',
-          url: 'https://docs.buildstash.com/rss.xml',
+          title: SITE_NAME,
+          url: `${SITE_URL}/rss.xml`,
         },
       ],
     },

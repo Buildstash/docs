@@ -8,6 +8,7 @@ import {
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/mdx-components';
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getGithubLastEdit } from 'fumadocs-core/content/github';
 import { LLMCopyButton, ViewOptions } from '@/components/page-actions';
@@ -68,12 +69,6 @@ export async function generateMetadata(
   const page = guideDocs.getPage(params.slug);
   if (!page) notFound();
 
-  return {
-    title: page.data.title,
-    description: page.data.description,
-    openGraph: {
-      images: getPageImage(page).url,
-    },
-  };
+  return pageMetadata(page, getPageImage(page).url);
 }
 
