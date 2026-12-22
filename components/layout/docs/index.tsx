@@ -5,6 +5,7 @@ import {
   type ReactNode,
   useMemo,
 } from 'react';
+import { Icon } from '../../icon';
 import {
   type BaseLayoutProps,
   BaseLinkItem,
@@ -53,15 +54,15 @@ import {
   Navbar,
   NavbarSidebarTrigger,
 } from './client';
-import { NavProvider } from 'fumadocs-ui/contexts/layout';
+import { NavProvider } from 'fumadocs-ui/legacy/layout';
+import { SidebarProvider } from 'fumadocs-ui/legacy/sidebar';
 import { type Option, RootToggle } from '../../root-toggle';
-import { ActiveTabLogo } from '../../active-tab-logo';
+import { SidebarLogo } from '../../sidebar-logo';
 import Link from 'fumadocs-core/link';
 import {
   LargeSearchToggle,
   SearchToggle,
 } from '../../search-toggle';
-import { HideIfEmpty } from 'fumadocs-core/hide-if-empty';
 import {
   getSidebarTabs,
   type GetSidebarTabsOptions,
@@ -143,7 +144,7 @@ export function DocsLayout(props: DocsLayoutProps) {
     const sidebarNav = (
       <div className="flex justify-between items-start gap-3">
         {tabMode === 'sidebar' && tabs.length > 0 && (
-          <RootToggle className="mb-2 w-full" options={tabs} />
+          <RootToggle className="w-full" options={tabs} />
         )}
         {tabMode === 'navbar' && tabs.length > 0 && (
           <RootToggle options={tabs} className="lg:hidden w-full" />
@@ -177,14 +178,20 @@ export function DocsLayout(props: DocsLayoutProps) {
           rest.className,
         )}
       >
-        <HideIfEmpty as={SidebarHeader}>
-          {navMode === 'auto' && sidebarNav}
+        <SidebarHeader>
+          <div className="self-start" style={{ paddingTop: '3px' }}>
+            <SidebarLogo />
+          </div>
+          {navMode === 'auto' && sidebarNav && (
+            <div className="mt-3">
+              {sidebarNav}
+            </div>
+          )}
           {nav.children}
           {banner}
-        </HideIfEmpty>
+        </SidebarHeader>
         {viewport}
-        <HideIfEmpty
-          as={SidebarFooter}
+        <SidebarFooter
           className="flex flex-row text-fd-muted-foreground items-center"
         >
           {iconLinks.map((item, i) => (
@@ -200,11 +207,11 @@ export function DocsLayout(props: DocsLayoutProps) {
               )}
               aria-label={item.label}
             >
-              {item.icon}
+              <Icon icon={item.icon} />
             </BaseLinkItem>
           ))}
           {footer}
-        </HideIfEmpty>
+        </SidebarFooter>
       </SidebarContent>
     );
 
@@ -223,6 +230,7 @@ export function DocsLayout(props: DocsLayoutProps) {
             <X />
           </SidebarTrigger>
           {banner}
+          <SidebarLogo />
           {tabMode === 'sidebar' && tabs.length > 0 && (
             <RootToggle className="mb-2 w-full" options={tabs} />
           )}
@@ -231,8 +239,7 @@ export function DocsLayout(props: DocsLayoutProps) {
           )}
         </SidebarHeader>
         {viewport}
-        <HideIfEmpty
-          as={SidebarFooter}
+        <SidebarFooter
           className="flex flex-row items-center justify-end"
         >
           {iconLinks.map((item, i) => (
@@ -249,7 +256,7 @@ export function DocsLayout(props: DocsLayoutProps) {
               )}
               aria-label={item.label}
             >
-              {item.icon}
+              <Icon icon={item.icon} />
             </BaseLinkItem>
           ))}
           {i18n ? (
@@ -262,7 +269,7 @@ export function DocsLayout(props: DocsLayoutProps) {
               <ThemeToggle />
             ))}
           {footer}
-        </HideIfEmpty>
+        </SidebarFooter>
       </SidebarContentMobile>
     );
 
@@ -278,24 +285,26 @@ export function DocsLayout(props: DocsLayoutProps) {
 
   return (
     <TreeContextProvider tree={props.tree}>
-      <NavProvider transparentMode={transparentMode}>
-        <LayoutBody
-          {...props.containerProps}
-          className={cn(
-            'md:[--fd-sidebar-width:286px] xl:[--fd-toc-width:286px]',
-            props.containerProps?.className,
-          )}
-        >
-          {sidebar()}
-          <DocsNavbar
-            {...props}
-            links={links}
-            tabs={tabs}
-            tabMode={tabMode}
-          />
-          {props.children}
-        </LayoutBody>
-      </NavProvider>
+      <SidebarProvider>
+        <NavProvider transparentMode={transparentMode}>
+          <LayoutBody
+            {...props.containerProps}
+            className={cn(
+              'md:[--fd-sidebar-width:286px] xl:[--fd-toc-width:286px]',
+              props.containerProps?.className,
+            )}
+          >
+            {sidebar()}
+            <DocsNavbar
+              {...props}
+              links={links}
+              tabs={tabs}
+              tabMode={tabMode}
+            />
+            {props.children}
+          </LayoutBody>
+        </NavProvider>
+      </SidebarProvider>
     </TreeContextProvider>
   );
 }
@@ -320,8 +329,8 @@ function DocsNavbar({
     <Navbar
       mode={navMode}
       className={cn(
-        'on-root:[--fd-nav-height:56px] md:on-root:[--fd-nav-height:64px]',
-        tabMode === 'navbar' && tabs.length > 0 && 'lg:on-root:[--fd-nav-height:104px]',
+        'layout:[--fd-nav-height:56px] md:layout:[--fd-nav-height:64px]',
+        tabMode === 'navbar' && tabs.length > 0 && 'lg:layout:[--fd-nav-height:104px]',
       )}
     >
       <div
@@ -353,13 +362,6 @@ function DocsNavbar({
             >
               <SidebarIcon />
             </SidebarCollapseTrigger>
-          )}
-          {tabs.length > 0 ? (
-            <ActiveTabLogo options={tabs} />
-          ) : (
-            <div className="h-8 w-8 bg-green-500 flex items-center justify-center text-white text-xs">
-              {tabs.length}
-            </div>
           )}
         </div>
         <div className="flex flex-1 items-center md:gap-2">
@@ -409,7 +411,7 @@ function DocsNavbar({
                 )}
                 aria-label={item.label}
               >
-                {item.icon}
+                <Icon icon={item.icon} />
               </BaseLinkItem>
             ))}
 
@@ -493,7 +495,7 @@ function NavbarLinkItem({
                 item={child}
                 className="inline-flex items-center gap-2 rounded-md p-1 text-start hover:bg-fd-accent hover:text-fd-accent-foreground data-[active=true]:text-fd-primary [&_svg]:size-4"
               >
-                {child.icon}
+                <Icon icon={child.icon} />
                 {child.text}
               </BaseLinkItem>
             );
@@ -524,12 +526,12 @@ function SidebarLinkItem({
       <SidebarFolder {...props}>
         {item.url ? (
           <SidebarFolderLink href={item.url} external={item.external}>
-            {item.icon}
+            <Icon icon={item.icon} />
             {item.text}
           </SidebarFolderLink>
         ) : (
           <SidebarFolderTrigger>
-            {item.icon}
+            <Icon icon={item.icon} />
             {item.text}
           </SidebarFolderTrigger>
         )}
@@ -546,7 +548,7 @@ function SidebarLinkItem({
   return (
     <SidebarItem
       href={item.url}
-      icon={item.icon}
+      icon={<Icon icon={item.icon} />}
       external={item.external}
       {...props}
     >

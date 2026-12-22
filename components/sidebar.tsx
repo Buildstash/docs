@@ -1,5 +1,6 @@
 'use client';
 import { ChevronDown, ExternalLink } from 'lucide-react';
+import { ResolvedIcon } from './icon-resolver';
 import { usePathname } from 'fumadocs-core/framework';
 import {
   type ComponentProps,
@@ -23,7 +24,7 @@ import {
   CollapsibleTrigger,
 } from './ui/collapsible';
 import { type ScrollAreaProps } from '@radix-ui/react-scroll-area';
-import { useSidebar } from 'fumadocs-ui/contexts/sidebar';
+import { useSidebar } from 'fumadocs-ui/legacy/sidebar';
 import { cva } from 'class-variance-authority';
 import type {
   CollapsibleContentProps,
@@ -123,6 +124,7 @@ export function SidebarContent(props: ComponentProps<'aside'>) {
     <aside
       id="nd-sidebar"
       {...props}
+      data-sidebar
       data-collapsed={collapsed}
       className={cn(
         'fixed left-0 rtl:left-auto rtl:right-(--removed-body-scroll-bar-size,0) flex flex-col items-end top-(--fd-sidebar-top) bottom-(--fd-sidebar-margin) z-20 bg-fd-card text-sm border-e transition-[top,opacity,translate,width] duration-200 max-md:hidden *:w-(--fd-sidebar-width)',
@@ -143,7 +145,7 @@ export function SidebarContent(props: ComponentProps<'aside'>) {
           width: collapsed
             ? 'var(--fd-sidebar-width)'
             : 'calc(var(--spacing) + var(--fd-sidebar-width) + var(--fd-layout-offset))',
-        } as object
+        } as React.CSSProperties
       }
       onPointerEnter={(e) => {
         if (
@@ -197,6 +199,7 @@ export function SidebarContentMobile({
           <aside
             id="nd-sidebar-mobile"
             {...props}
+            data-sidebar
             data-state={state}
             className={cn(
               'fixed text-[15px] flex flex-col shadow-lg border-s end-0 inset-y-0 w-[85%] max-w-[380px] z-40 bg-fd-background data-[state=open]:animate-fd-sidebar-in data-[state=closed]:animate-fd-sidebar-out',
@@ -227,7 +230,7 @@ export function SidebarFooter(props: ComponentProps<'div'>) {
   return (
     <div
       {...props}
-      className={cn('flex flex-col border-t p-4 pt-2', props.className)}
+      className={cn('flex flex-col p-4 pt-2', props.className)}
     >
       {props.children}
     </div>
@@ -244,7 +247,7 @@ export function SidebarViewport(props: ScrollAreaProps) {
             '--sidebar-item-offset': 'calc(var(--spacing) * 2)',
             maskImage:
               'linear-gradient(to bottom, transparent, white 12px, white calc(100% - 12px), transparent)',
-          } as object
+          } as React.CSSProperties
         }
       >
         {props.children}
@@ -387,7 +390,7 @@ export function SidebarFolderContent(props: CollapsibleContentProps) {
         {
           '--sidebar-item-offset': `calc(var(--spacing) * ${(level + 1) * 3})`,
           ...props.style,
-        } as object
+        } as React.CSSProperties
       }
     >
       <Context.Provider
@@ -415,7 +418,7 @@ export function SidebarTrigger({
     <button
       {...props}
       aria-label="Open Sidebar"
-      onClick={() => setOpen((prev) => !prev)}
+      onClick={() => setOpen((prev: boolean) => !prev)}
     >
       {children}
     </button>
@@ -432,7 +435,7 @@ export function SidebarCollapseTrigger(props: ComponentProps<'button'>) {
       data-collapsed={collapsed}
       {...props}
       onClick={() => {
-        setCollapsed((prev) => !prev);
+        setCollapsed((prev: boolean) => !prev);
       }}
     >
       {props.children}
@@ -480,7 +483,7 @@ export function SidebarPageTree(props: {
           if (Separator) return <Separator key={i} item={item} />;
           return (
             <SidebarSeparator key={i} className={cn(i !== 0 && 'mt-6')}>
-              {item.icon}
+              <ResolvedIcon icon={item.icon} />
               {item.name}
             </SidebarSeparator>
           );
@@ -508,7 +511,7 @@ export function SidebarPageTree(props: {
             key={item.url}
             href={item.url}
             external={item.external}
-            icon={item.icon}
+            icon={<ResolvedIcon icon={item.icon} />}
           >
             {item.name}
           </SidebarItem>
@@ -544,12 +547,12 @@ function PageTreeFolder({
           external={item.index.external}
           {...props}
         >
-          {item.icon}
+          <ResolvedIcon icon={item.icon} />
           {item.name}
         </SidebarFolderLink>
       ) : (
         <SidebarFolderTrigger {...props}>
-          {item.icon}
+          <ResolvedIcon icon={item.icon} />
           {item.name}
         </SidebarFolderTrigger>
       )}

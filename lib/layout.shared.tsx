@@ -27,12 +27,12 @@ export function baseOptions(): BaseLayoutProps {
     githubUrl: 'https://github.com/buildstash',
     // see https://fumadocs.dev/docs/ui/navigation/links
     links: [
-      {
+      /*{
         type: 'menu',
         text: 'Docs',
         items: [
           {
-            text: 'Platform',
+            text: 'Documentation',
             url: '/guide',
             secondary: false,
           },
@@ -52,22 +52,22 @@ export function baseOptions(): BaseLayoutProps {
             secondary: false,
           }
         ],
-      },
+      },*/
       {
         text: 'Roadmap',
-        url: 'https://support.buildstash.com',
+        url: 'https://buildstash.com/roadmap',
         // secondary items will be displayed differently on navbar
         secondary: false,
       },
       {
         text: 'Changelog',
-        url: 'https://support.buildstash.com/changelog',
+        url: 'https://buildstash.com/changelog',
         // secondary items will be displayed differently on navbar
         secondary: false,
       },
       {
         text: 'Support',
-        url: 'https://support.buildstash.com/requests',
+        url: 'https://support.buildstash.com',
         secondary: false,
       },
       {
@@ -81,7 +81,7 @@ export function baseOptions(): BaseLayoutProps {
           },
           {
             text: 'Blog',
-            url: 'https://blog.buildstash.com',
+            url: 'https://buildstash.com/blog',
             secondary: false,
           },
           {

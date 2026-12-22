@@ -1,10 +1,26 @@
-import '@/app/global.css';
 import { RootProvider } from 'fumadocs-ui/provider/next';
+import './global.css';
 import { Inter } from 'next/font/google';
+import type { Metadata } from 'next';
 
 const inter = Inter({
   subsets: ['latin'],
 });
+
+
+export const metadata: Metadata = {
+  metadataBase: new URL('https://docs.buildstash.com'),
+  alternates: {
+    types: {
+      'application/rss+xml': [
+        {
+          title: 'Buildstash Docs',
+          url: 'https://docs.buildstash.com/rss.xml',
+        },
+      ],
+    },
+  },
+};
 
 export default function Layout({ children }: LayoutProps<'/'>) {
   return (

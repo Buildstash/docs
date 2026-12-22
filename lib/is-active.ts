@@ -13,6 +13,16 @@ export function isActive(
   url = normalize(url);
   pathname = normalize(pathname);
 
+  // Handle root path specially - match root and paths that don't start with other sections
+  if (url === '/') {
+    if (pathname === '/') return true;
+    if (!nested) return false;
+    // Match paths under root, but exclude paths that start with known section prefixes
+    return pathname.startsWith('/') && 
+           !pathname.startsWith('/api') && 
+           !pathname.startsWith('/integrations');
+  }
+
   return url === pathname || (nested && pathname.startsWith(`${url}/`));
 }
 

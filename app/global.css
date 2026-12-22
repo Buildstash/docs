@@ -3,6 +3,61 @@
 @import 'fumadocs-ui/css/preset.css';
 @import 'fumadocs-openapi/css/preset.css';
 
+/* Layout variables — after preset.css so they override Fumadocs defaults */
+:root {
+  --fd-page-width: 1400px;
+  --fd-layout-width: 1600px;
+  --fd-banner-height: 0px;
+  --fd-nav-height: 0px;
+  --fd-tocnav-height: 0px;
+  --fd-layout-offset: max(calc(50vw - var(--fd-layout-width) / 2), 0px);
+}
+
+@media (min-width: 768px) {
+  #nd-docs-layout {
+    --fd-sidebar-width: 286px;
+  }
+}
+
+@media (min-width: 1280px) {
+  #nd-docs-layout {
+    --fd-toc-width: 286px;
+  }
+}
+
+/* Override Fumadocs 16.10+ solar.css — restore pre-upgrade article box layout */
+@media (min-width: 768px) {
+  #nd-docs-layout #nd-page,
+  #nd-notebook-layout #nd-page {
+    padding-inline: 0 var(--fd-toc-width);
+  }
+
+  #nd-docs-layout #nd-page::before,
+  #nd-notebook-layout #nd-page::before {
+    content: none;
+    display: none;
+  }
+
+  #nd-page article {
+    background-color: var(--color-fd-article);
+    border-radius: var(--radius-xl);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--color-fd-border);
+    box-shadow: var(--shadow-xl);
+    margin-block: calc(var(--spacing) * 4);
+  }
+
+  .fd-notebook-layout #nd-page article {
+    margin-inline: calc(var(--spacing) * 6);
+  }
+
+  #nd-tocnav,
+  #nd-subnav > div {
+    border: none;
+  }
+}
+
 /* Simple approach - only target direct children of prose containers */
 article .prose > p,
 article .prose > li {
@@ -12,4 +67,124 @@ article .prose > li {
 .dark article .prose > p,
 .dark article .prose > li {
   color: hsl(0, 0%, 80%) !important;
+}
+
+/* Make headings from h2 down smaller */
+.prose h2 {
+  font-size: 1.2em !important;
+}
+
+.prose h3 {
+  font-size: 1.1em !important;
+}
+
+.prose h4 {
+  font-size: 1.05em !important;
+}
+
+.prose h5 {
+  font-size: 0.95em !important;
+}
+
+.prose h6 {
+  font-size: 0.85em !important;
+}
+
+/* Add divider line under page header (title + description) */
+article > p.text-lg.text-fd-muted-foreground {
+  position: relative;
+}
+
+article > p.text-lg.text-fd-muted-foreground::after {
+  content: '';
+  position: absolute;
+  bottom: -1.5rem;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: var(--color-fd-border);
+}
+
+/* Theme-aware icon colors for sidebar icons only */
+[data-sidebar] svg {
+  color: inherit !important;
+}
+
+/* Lucide / stroke icons — never fill chevron-style paths (e.g. Code) */
+[data-sidebar] svg[fill='none'],
+[data-sidebar] .root-toggle-icon svg,
+[data-sidebar] svg[fill='none'] path,
+[data-sidebar] svg[fill='none'] line,
+[data-sidebar] svg[fill='none'] circle,
+[data-sidebar] svg[fill='none'] rect,
+[data-sidebar] svg[fill='none'] polyline,
+[data-sidebar] svg[fill='none'] polygon,
+[data-sidebar] .root-toggle-icon svg path {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+
+/* Filled icon sets (devicons, stashicons, etc.) */
+[data-sidebar] svg:not([fill='none']) path,
+[data-sidebar] svg:not([fill='none']) circle,
+[data-sidebar] svg:not([fill='none']) rect,
+[data-sidebar] svg:not([fill='none']) polygon,
+[data-sidebar] svg:not([fill='none']) g {
+  fill: currentColor !important;
+}
+
+.root-toggle-icon svg,
+.root-toggle-icon svg path {
+  fill: none !important;
+  stroke: currentColor !important;
+}
+
+/* Restore pre-Fumadocs 11 inline enum display (Value in: "a" | "b" | "c") */
+.prose-no-margin .flex.flex-col.w-full:has(> ul) {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: baseline;
+  width: auto !important;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.75rem !important;
+  line-height: 1rem;
+}
+
+.prose-no-margin .flex.flex-col.w-full:has(> ul) > p {
+  margin: 0;
+}
+
+.prose-no-margin .flex.flex-col.w-full:has(> ul) > ul {
+  display: flex !important;
+  flex-wrap: wrap;
+  list-style: none !important;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--color-fd-muted-foreground);
+}
+
+.prose-no-margin .flex.flex-col.w-full:has(> ul) > ul > li {
+  list-style: none !important;
+  padding-inline-start: 0 !important;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.prose-no-margin .flex.flex-col.w-full:has(> ul) > ul > li::marker {
+  content: none;
+}
+
+.prose-no-margin .flex.flex-col.w-full:has(> ul) > ul > li:not(:last-child)::after {
+  content: '|';
+  color: inherit;
+  padding-inline: 0.375rem;
 }

@@ -3,6 +3,7 @@ import { SidebarItem } from './sidebar';
 import { cn } from '@/lib/cn';
 import type * as PageTree from 'fumadocs-core/page-tree';
 import { apiHttpMethods } from '@/lib/api-http-methods';
+import { ResolvedIcon } from './icon-resolver';
 
 interface ApiSidebarItemProps {
   item: PageTree.Item;
@@ -54,7 +55,7 @@ export function ApiSidebarItem({ item, className }: ApiSidebarItemProps) {
   return (
     <SidebarItem
       href={item.url}
-      icon={item.icon}
+      icon={<ResolvedIcon icon={item.icon} />}
       external={item.external}
       className={className}
     >

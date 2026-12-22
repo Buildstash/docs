@@ -5,9 +5,26 @@
   "pages": [
     "---Introduction---",
     "index",
+    "scopes",
     "---Guides---",
-    "guide/upload",
+    "guides/upload",
     "---Endpoints---",
-    "endpoint/upload"
+    "endpoint/workspace",
+    "endpoint/users",
+    "endpoint/applications",
+    "endpoint/upload",
+    "endpoint/builds",
+    "endpoint/releases",
+    "endpoint/share-links",
+    "endpoint/distribution-groups",
+    "endpoint/portals",
+    "endpoint/webhooks",
+    "---Data---",
+    "data/architectures",
+    "data/sources",
+    "data/filetypes",
+    "data/expansion-filetypes",
+    "data/metadata-filetypes",
+    "data/platforms"
   ]
 }

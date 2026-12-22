@@ -1,13 +1,35 @@
 import defaultMdxComponents from 'fumadocs-ui/mdx';
-import { APIPage } from 'fumadocs-openapi/ui';
-import { openapi } from '@/lib/openapi';
+import * as FilesComponents from 'fumadocs-ui/components/files';
+import * as TabsComponents from 'fumadocs-ui/components/tabs';
 import type { MDXComponents } from 'mdx/types';
+import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
+import * as lucideIcons from 'lucide-react';
+import * as devicons from 'devicons-react';
+import * as stashicons from 'stashicons/react';
+import * as stashiconsBrand from 'stashicons/react/brand';
+import { IntegrationCard } from '@/components/ui/integration-card';
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { ImageZoom } from 'fumadocs-ui/components/image-zoom';
 
-// use this function to get MDX components, you will need it for rendering MDX
-export function getMDXComponents(components?: MDXComponents): MDXComponents {
+export function getMDXComponents(components?: MDXComponents) {
   return {
+    ...(lucideIcons as unknown as MDXComponents),
+    ...(devicons as unknown as MDXComponents),
+    ...(stashicons as unknown as MDXComponents),
+    ...(stashiconsBrand as unknown as MDXComponents),
     ...defaultMdxComponents,
-    APIPage: (props) => <APIPage {...openapi.getAPIPageProps(props)} />,
+    ...TabsComponents,
+    ...FilesComponents,
+    Accordion,
+    Accordions,
+    IntegrationCard,
+    Step,
+    Steps,
+    img: (props) => <ImageZoom {...(props as any)} />,
     ...components,
-  };
+  } satisfies MDXComponents;
+}
+
+declare global {
+  type MDXProvidedComponents = ReturnType<typeof getMDXComponents>;
 }

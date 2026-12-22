@@ -1,0 +1,14 @@
+{
+  "title": "Webhooks",
+  "defaultOpen": false,
+  "pages": [
+    "list-webhooks",
+    "create-webhook",
+    "get-webhook",
+    "update-webhook",
+    "delete-webhook",
+    "list-webhook-requests",
+    "get-latest-webhook-request",
+    "test-webhook"
+  ]
+}

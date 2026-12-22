@@ -1,9 +1,13 @@
 {
-  "title": "Upload",
+  "title": "Uploads",
   "defaultOpen": false,
   "pages": [
     "request",
     "request-multipart",
-    "verify"
+    "verify",
+    "abort-upload",
+    "get-upload-status",
+    "request-metadata-upload",
+    "verify-metadata-upload"
   ]
 }

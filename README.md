@@ -3,7 +3,7 @@
 Documentation for [Buildstash](https://buildstash.com) - a platform for managing software binaries and releases.
 
 Content is organized within 3 parent sections:
-- Platform (core docs for Buildstash)
+- Documentation (core docs for Buildstash)
 - API
 - Integrations
 

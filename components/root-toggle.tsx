@@ -1,22 +1,21 @@
 'use client';
 import { Check, ChevronsUpDown } from 'lucide-react';
-import { type ComponentProps, type ReactNode, useMemo, useState, useEffect } from 'react';
+import { resolveIcon } from './icon-resolver';
+import { type ComponentProps, type ReactNode, useMemo, useState } from 'react';
 import Link from 'fumadocs-core/link';
 import { usePathname } from 'fumadocs-core/framework';
 import { cn } from '../lib/cn';
 import { isTabActive } from '../lib/is-active';
-import { useSidebar } from 'fumadocs-ui/contexts/sidebar';
+import { useSidebar } from 'fumadocs-ui/legacy/sidebar';
 import { Popover, PopoverContent, PopoverTrigger } from './ui/popover';
 import type { SidebarTab } from 'fumadocs-ui/utils/get-sidebar-tabs';
-import { useTheme } from 'next-themes';
 
 export interface Option extends SidebarTab {
   props?: ComponentProps<'a'>;
-  logo?: {
-    light: string; // URL to light mode SVG logo
-    dark: string;  // URL to dark mode SVG logo
-  };
 }
+
+const rootToggleIconClassName =
+  'root-toggle-icon shrink-0 size-4 [&_svg]:size-4 [&_svg]:fill-none [&_svg_path]:fill-none [&_svg]:stroke-current [&_svg_path]:stroke-current';
 
 export function RootToggle({
   options,
@@ -27,15 +26,8 @@ export function RootToggle({
   options: Option[];
 } & ComponentProps<'button'>) {
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const { closeOnRedirect } = useSidebar();
-  const { theme, resolvedTheme, systemTheme } = useTheme();
   const pathname = usePathname();
-
-  // Ensure component is mounted before using theme
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const selected = useMemo(() => {
     return options.findLast((item) => isTabActive(item, pathname));
@@ -46,23 +38,15 @@ export function RootToggle({
     setOpen(false);
   };
 
-  // More robust theme detection with mounted check
-  const currentTheme = mounted ? (resolvedTheme || theme || systemTheme || 'light') : 'light';
-  const isDark = currentTheme === 'dark';
-
   const item = selected ? (
     <>
-      <div className="flex-1 flex items-center justify-start">
-        {selected.logo ? (
-          <img 
-            src={isDark ? selected.logo.dark : selected.logo.light}
-            alt={typeof selected.title === 'string' ? selected.title : 'Logo'}
-            className="h-6 w-auto object-contain"
-          />
-        ) : (
-          selected.icon
-        )}
+      <div className={rootToggleIconClassName} suppressHydrationWarning>
+        {(() => {
+          const resolved = resolveIcon(selected.icon);
+          return resolved || (typeof selected.icon === 'object' ? selected.icon : null);
+        })()}
       </div>
+      <span className="text-sm font-medium">{selected.title}</span>
     </>
   ) : (
     placeholder
@@ -74,9 +58,10 @@ export function RootToggle({
         <PopoverTrigger
           {...props}
           className={cn(
-            'flex items-center gap-2 rounded-lg p-2 text-start text-fd-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground data-[state=open]:bg-fd-accent data-[state=open]:text-fd-accent-foreground',
+            'flex items-center gap-2 rounded-lg border bg-fd-secondary/50 p-2 text-start text-fd-foreground transition-colors hover:bg-fd-accent hover:text-fd-accent-foreground data-[state=open]:bg-fd-accent data-[state=open]:text-fd-accent-foreground w-full',
             props.className,
           )}
+          suppressHydrationWarning
         >
           {item}
           <ChevronsUpDown className="shrink-0 ms-auto size-4 text-fd-muted-foreground" />
@@ -98,14 +83,19 @@ export function RootToggle({
                 item.props?.className,
               )}
             >
-              <div className="shrink-0 size-9 md:mt-1 md:mb-auto md:size-5">
-                {item.icon}
+              <div className={rootToggleIconClassName} suppressHydrationWarning>
+                {(() => {
+                  const resolved = resolveIcon(item.icon);
+                  return resolved || (typeof item.icon === 'object' ? item.icon : null);
+                })()}
               </div>
-              <div>
+              <div className="flex-1">
                 <p className="text-sm font-medium">{item.title}</p>
-                <p className="text-[13px] text-fd-muted-foreground empty:hidden">
-                  {item.description}
-                </p>
+                {item.description && (
+                  <p className="text-[13px] text-fd-muted-foreground">
+                    {item.description}
+                  </p>
+                )}
               </div>
 
               <Check

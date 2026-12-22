@@ -1,12 +1,8 @@
 import { createOpenAPI } from 'fumadocs-openapi/server';
+import path from 'node:path';
 
 export const openapi = createOpenAPI({
-  // the OpenAPI schema, you can also give it an external URL.
   input: ['./openapi.json'],
-  shikiOptions: {
-    themes: {
-      dark: 'vesper',
-      light: 'vitesse-light',
-    },
-  },
+  disableCache: process.env.NODE_ENV === 'development',
+  //proxyUrl: '/api/proxy',
 });
