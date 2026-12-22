@@ -9,6 +9,7 @@ import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/mdx-components';
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { StructuredData } from '@/components/structured-data';
 import { createRelativeLink } from 'fumadocs-ui/mdx';
 import { getGithubLastEdit } from 'fumadocs-core/content/github';
 import { LLMCopyButton, ViewOptions } from '@/components/page-actions';
@@ -35,6 +36,11 @@ export default async function Page(props: PageProps<'/[[...slug]]'>) {
         style: 'clerk'
       }}
     >
+      <StructuredData
+        page={page}
+        tree={guideDocs.pageTree}
+        image={getPageImage(page).url}
+      />
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
       <div className="relative h-0 pointer-events-none">
