@@ -936,7 +936,8 @@
                     "type": "string",
                     "nullable": true,
                     "maxLength": 100,
-                    "description": "CI pipeline name",
+                    "pattern": "^[^\\\\\\u0000-\\u001F\\u007F-\\u009F]+$",
+                    "description": "CI pipeline name. Any characters except backslashes and control characters (such as line breaks).",
                     "example": "Nightly Build"
                   },
                   "ci_run_id": {
